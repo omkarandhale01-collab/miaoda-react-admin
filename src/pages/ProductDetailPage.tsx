@@ -122,15 +122,12 @@ export default function ProductDetailPage() {
                     <span className="font-medium">Seller Rating:</span> ⭐ {lowestPrice.sellerRating}
                   </p>
                 </div>
-                <Button className="w-full gradient-bg" asChild>
-                  <a
-                    href={lowestPrice.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    View on {lowestPrice.platform}
-                    <ExternalLink className="w-4 h-4 ml-2" />
-                  </a>
+                <Button 
+                  className="w-full gradient-bg"
+                  onClick={() => window.open(lowestPrice.url, '_blank', 'noopener,noreferrer')}
+                >
+                  View on {lowestPrice.platform}
+                  <ExternalLink className="w-4 h-4 ml-2" />
                 </Button>
               </CardContent>
             </Card>
@@ -202,15 +199,13 @@ export default function ProductDetailPage() {
                         )}
                       </TableCell>
                       <TableCell>
-                        <Button size="sm" variant="outline" asChild>
-                          <a
-                            href={price.url}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                          >
-                            View
-                            <ExternalLink className="w-3 h-3 ml-1" />
-                          </a>
+                        <Button 
+                          size="sm" 
+                          variant="outline"
+                          onClick={() => window.open(price.url, '_blank', 'noopener,noreferrer')}
+                        >
+                          View
+                          <ExternalLink className="w-3 h-3 ml-1" />
                         </Button>
                       </TableCell>
                     </TableRow>
