@@ -1,4 +1,7 @@
-import SamplePage from './pages/SamplePage';
+import HomePage from './pages/HomePage';
+import SearchPage from './pages/SearchPage';
+import ProductDetailPage from './pages/ProductDetailPage';
+import ChatPage from './pages/ChatPage';
 import type { ReactNode } from 'react';
 
 interface RouteConfig {
@@ -10,10 +13,25 @@ interface RouteConfig {
 
 const routes: RouteConfig[] = [
   {
-    name: 'Sample Page',
+    name: 'Home',
     path: '/',
-    element: <SamplePage />
-  }
+    element: <HomePage />,
+  },
+  {
+    name: 'Search',
+    path: '/search',
+    element: <SearchPage />,
+  },
+  {
+    name: 'Product Detail',
+    path: '/product/:id',
+    element: <ProductDetailPage />,
+  },
+  {
+    name: 'AI Chat',
+    path: '/chat',
+    element: <ChatPage />,
+  },
 ];
 
 export default routes;
