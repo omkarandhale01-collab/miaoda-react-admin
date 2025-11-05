@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
-import { Search, Mic, SlidersHorizontal, X } from 'lucide-react';
+import { Search, Mic, SlidersHorizontal, X, Sparkles } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Card, CardContent } from '@/components/ui/card';
@@ -12,6 +12,8 @@ import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from '@/co
 import { useVoiceSearch } from '@/hooks/use-voice-search';
 import { searchProducts, getLowestPrice } from '@/services/productService';
 import { categories, platforms } from '@/services/mockData';
+import { getGeminiSearchSuggestions, type GeminiSearchSuggestions } from '@/services/geminiService';
+import { useToast } from '@/hooks/use-toast';
 import type { Product, SearchFilters } from '@/types';
 
 export default function SearchPage() {
@@ -23,10 +25,16 @@ export default function SearchPage() {
     category: searchParams.get('category') || undefined,
     sortBy: 'relevance',
   });
+  const [aiSuggestions, setAiSuggestions] = useState<GeminiSearchSuggestions | null>(null);
+  const [loadingAI, setLoadingAI] = useState(false);
   const { isListening, transcript, startListening, stopListening, isSupported } = useVoiceSearch();
+  const { toast } = useToast();
 
   useEffect(() => {
     performSearch();
+    if (searchQuery.trim()) {
+      fetchAISuggestions();
+    }
   }, [searchQuery, filters]);
 
   useEffect(() => {
@@ -34,6 +42,20 @@ export default function SearchPage() {
       setSearchQuery(transcript);
     }
   }, [transcript, isListening]);
+
+  const fetchAISuggestions = async () => {
+    setLoadingAI(true);
+    try {
+      const suggestions = await getGeminiSearchSuggestions(searchQuery, filters.category);
+      if (suggestions) {
+        setAiSuggestions(suggestions);
+      }
+    } catch (error) {
+      console.error('Error fetching AI suggestions:', error);
+    } finally {
+      setLoadingAI(false);
+    }
+  };
 
   const performSearch = () => {
     const products = searchProducts(searchQuery, filters);
@@ -287,6 +309,83 @@ export default function SearchPage() {
                 </SheetContent>
               </Sheet>
             </div>
+
+            {/* AI-Powered Suggestions */}
+            {loadingAI && searchQuery && (
+              <Card className="mb-6 border-primary/50">
+                <CardContent className="p-6">
+                  <div className="flex items-center gap-2 mb-4">
+                    <Sparkles className="w-5 h-5 text-primary animate-pulse" />
+                    <h3 className="font-semibold">AI is analyzing your search...</h3>
+                  </div>
+                  <div className="animate-pulse space-y-2">
+                    <div className="h-4 bg-muted rounded w-3/4"></div>
+                    <div className="h-4 bg-muted rounded w-1/2"></div>
+                  </div>
+                </CardContent>
+              </Card>
+            )}
+
+            {aiSuggestions && searchQuery && !loadingAI && (
+              <Card className="mb-6 border-primary/50 bg-gradient-to-br from-primary/5 to-secondary/5">
+                <CardContent className="p-6">
+                  <div className="flex items-center gap-2 mb-4">
+                    <Sparkles className="w-5 h-5 text-primary" />
+                    <h3 className="font-semibold">AI-Powered Suggestions</h3>
+                  </div>
+                  
+                  {aiSuggestions.searchTerms && aiSuggestions.searchTerms.length > 0 && (
+                    <div className="mb-4">
+                      <p className="text-sm text-muted-foreground mb-2">Related searches:</p>
+                      <div className="flex flex-wrap gap-2">
+                        {aiSuggestions.searchTerms.map((term, index) => (
+                          <Badge
+                            key={index}
+                            variant="secondary"
+                            className="cursor-pointer hover:bg-primary hover:text-primary-foreground transition-colors"
+                            onClick={() => {
+                              setSearchQuery(term);
+                              handleSearch();
+                            }}
+                          >
+                            {term}
+                          </Badge>
+                        ))}
+                      </div>
+                    </div>
+                  )}
+
+                  {aiSuggestions.productSuggestions && aiSuggestions.productSuggestions.length > 0 && (
+                    <div className="mb-4">
+                      <p className="text-sm text-muted-foreground mb-2">You might be looking for:</p>
+                      <div className="flex flex-wrap gap-2">
+                        {aiSuggestions.productSuggestions.slice(0, 5).map((product, index) => (
+                          <Badge
+                            key={index}
+                            variant="outline"
+                            className="cursor-pointer hover:bg-secondary transition-colors"
+                            onClick={() => {
+                              setSearchQuery(product);
+                              handleSearch();
+                            }}
+                          >
+                            {product}
+                          </Badge>
+                        ))}
+                      </div>
+                    </div>
+                  )}
+
+                  {aiSuggestions.priceRange && (
+                    <div>
+                      <p className="text-sm text-muted-foreground">
+                        Estimated price range: ₹{aiSuggestions.priceRange.min.toLocaleString('en-IN')} - ₹{aiSuggestions.priceRange.max.toLocaleString('en-IN')}
+                      </p>
+                    </div>
+                  )}
+                </CardContent>
+              </Card>
+            )}
 
             {results.length === 0 ? (
               <Card>

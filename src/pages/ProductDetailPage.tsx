@@ -124,7 +124,13 @@ export default function ProductDetailPage() {
                 </div>
                 <Button
                   className="w-full gradient-bg"
-                  onClick={() => window.open(lowestPrice.url, '_blank')}
+                  onClick={() => {
+                    const link = document.createElement('a');
+                    link.href = lowestPrice.url;
+                    link.target = '_blank';
+                    link.rel = 'noopener noreferrer';
+                    link.click();
+                  }}
                 >
                   View on {lowestPrice.platform}
                   <ExternalLink className="w-4 h-4 ml-2" />
@@ -202,7 +208,13 @@ export default function ProductDetailPage() {
                         <Button
                           size="sm"
                           variant="outline"
-                          onClick={() => window.open(price.url, '_blank')}
+                          onClick={() => {
+                            const link = document.createElement('a');
+                            link.href = price.url;
+                            link.target = '_blank';
+                            link.rel = 'noopener noreferrer';
+                            link.click();
+                          }}
                         >
                           View
                           <ExternalLink className="w-3 h-3 ml-1" />
