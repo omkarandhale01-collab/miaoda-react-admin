@@ -17,7 +17,7 @@ export default function ChatPage() {
     {
       id: '1',
       role: 'assistant',
-      content: 'Hello! I\'m PriceWise AI, your smart shopping assistant. How can I help you find the best deals today?',
+      content: 'Hello! I\'m AI Powered Comparison Assistant, your smart shopping assistant for India. How can I help you find the best deals today?',
       timestamp: new Date(),
     },
   ]);
@@ -126,7 +126,7 @@ export default function ChatPage() {
             </Button>
             <div className="flex items-center gap-2">
               <Sparkles className="w-6 h-6 text-primary" />
-              <h1 className="text-2xl font-bold gradient-text">PriceWise AI Assistant</h1>
+              <h1 className="text-2xl font-bold gradient-text">AI Comparison Assistant</h1>
             </div>
           </div>
         </div>

@@ -50,10 +50,10 @@ export default function HomePage() {
         <header className="text-center mb-12 pt-8">
           <div className="flex items-center justify-center gap-3 mb-4">
             <Sparkles className="w-10 h-10 text-primary" />
-            <h1 className="text-5xl font-bold gradient-text">PriceWise</h1>
+            <h1 className="text-5xl font-bold gradient-text">AI Powered Comparison</h1>
           </div>
           <p className="text-xl text-muted-foreground mb-8">
-            AI-Powered Smart Price & Spec Comparison
+            Smart Price & Specification Comparison for India
           </p>
 
           <div className="max-w-3xl mx-auto">
@@ -131,19 +131,23 @@ export default function HomePage() {
                   className="cursor-pointer hover:shadow-elegant transition-smooth hover:scale-105 border-2 hover:border-primary overflow-hidden"
                   onClick={() => navigate(`/product/${product.id}`)}
                 >
-                  <div className="aspect-video bg-muted flex items-center justify-center text-6xl">
-                    {categories.find(c => c.id === product.category)?.icon || '📦'}
+                  <div className="aspect-video bg-muted flex items-center justify-center overflow-hidden">
+                    <img 
+                      src={product.image} 
+                      alt={product.name}
+                      className="w-full h-full object-cover"
+                    />
                   </div>
                   <CardContent className="p-4">
                     <Badge className="mb-2 bg-primary">{product.brand}</Badge>
                     <h3 className="font-semibold text-lg mb-2 line-clamp-2">{product.name}</h3>
                     <div className="flex items-center gap-2 mb-2">
                       <span className="text-2xl font-bold text-primary">
-                        ${lowestPrice.price}
+                        ₹{lowestPrice.price.toLocaleString('en-IN')}
                       </span>
                       {lowestPrice.originalPrice && (
                         <span className="text-sm text-muted-foreground line-through">
-                          ${lowestPrice.originalPrice}
+                          ₹{lowestPrice.originalPrice.toLocaleString('en-IN')}
                         </span>
                       )}
                     </div>
@@ -185,19 +189,23 @@ export default function HomePage() {
                       {discount}% OFF
                     </Badge>
                   )}
-                  <div className="aspect-video bg-muted flex items-center justify-center text-6xl">
-                    {categories.find(c => c.id === product.category)?.icon || '📦'}
+                  <div className="aspect-video bg-muted flex items-center justify-center overflow-hidden">
+                    <img 
+                      src={product.image} 
+                      alt={product.name}
+                      className="w-full h-full object-cover"
+                    />
                   </div>
                   <CardContent className="p-4">
                     <Badge className="mb-2 bg-primary">{product.brand}</Badge>
                     <h3 className="font-semibold text-lg mb-2 line-clamp-2">{product.name}</h3>
                     <div className="flex items-center gap-2 mb-2">
                       <span className="text-2xl font-bold text-accent">
-                        ${lowestPrice.price}
+                        ₹{lowestPrice.price.toLocaleString('en-IN')}
                       </span>
                       {lowestPrice.originalPrice && (
                         <span className="text-sm text-muted-foreground line-through">
-                          ${lowestPrice.originalPrice}
+                          ₹{lowestPrice.originalPrice.toLocaleString('en-IN')}
                         </span>
                       )}
                     </div>

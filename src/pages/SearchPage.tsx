@@ -85,7 +85,7 @@ export default function SearchPage() {
               className="text-2xl font-bold gradient-text cursor-pointer"
               onClick={() => navigate('/')}
             >
-              PriceWise
+              AI Powered Comparison
             </h1>
             <div className="flex-1 flex gap-2">
               <div className="relative flex-1">
@@ -314,19 +314,23 @@ export default function SearchPage() {
                           {discount}% OFF
                         </Badge>
                       )}
-                      <div className="aspect-video bg-muted flex items-center justify-center text-6xl">
-                        {categories.find(c => c.id === product.category)?.icon || '📦'}
+                      <div className="aspect-video bg-muted flex items-center justify-center overflow-hidden">
+                        <img 
+                          src={product.image} 
+                          alt={product.name}
+                          className="w-full h-full object-cover"
+                        />
                       </div>
                       <CardContent className="p-4">
                         <Badge className="mb-2 bg-primary">{product.brand}</Badge>
                         <h3 className="font-semibold text-lg mb-2 line-clamp-2">{product.name}</h3>
                         <div className="flex items-center gap-2 mb-2">
                           <span className="text-2xl font-bold text-primary">
-                            ${lowestPrice.price}
+                            ₹{lowestPrice.price.toLocaleString('en-IN')}
                           </span>
                           {lowestPrice.originalPrice && (
                             <span className="text-sm text-muted-foreground line-through">
-                              ${lowestPrice.originalPrice}
+                              ₹{lowestPrice.originalPrice.toLocaleString('en-IN')}
                             </span>
                           )}
                         </div>

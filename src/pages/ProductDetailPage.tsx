@@ -51,7 +51,7 @@ export default function ProductDetailPage() {
               className="text-2xl font-bold gradient-text cursor-pointer"
               onClick={() => navigate('/')}
             >
-              PriceWise
+              AI Powered Comparison
             </h1>
           </div>
         </div>
@@ -60,8 +60,12 @@ export default function ProductDetailPage() {
       <div className="container mx-auto px-4 py-8">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-8">
           <Card className="overflow-hidden">
-            <div className="aspect-square bg-muted flex items-center justify-center text-9xl">
-              {categories.find(c => c.id === product.category)?.icon || '📦'}
+            <div className="aspect-square bg-muted flex items-center justify-center overflow-hidden">
+              <img 
+                src={product.image} 
+                alt={product.name}
+                className="w-full h-full object-cover"
+              />
             </div>
           </Card>
 
@@ -91,12 +95,12 @@ export default function ProductDetailPage() {
               <CardContent>
                 <div className="flex items-baseline gap-3 mb-4">
                   <span className="text-4xl font-bold text-primary">
-                    ${lowestPrice.price}
+                    ₹{lowestPrice.price.toLocaleString('en-IN')}
                   </span>
                   {lowestPrice.originalPrice && (
                     <>
                       <span className="text-xl text-muted-foreground line-through">
-                        ${lowestPrice.originalPrice}
+                        ₹{lowestPrice.originalPrice.toLocaleString('en-IN')}
                       </span>
                       <Badge className="gradient-accent-bg">
                         {Math.round(((lowestPrice.originalPrice - lowestPrice.price) / lowestPrice.originalPrice) * 100)}% OFF
@@ -109,7 +113,7 @@ export default function ProductDetailPage() {
                     <span className="font-medium">Platform:</span> {lowestPrice.platform}
                   </p>
                   <p className="text-sm">
-                    <span className="font-medium">Shipping:</span> {lowestPrice.shipping === 0 ? 'Free' : `$${lowestPrice.shipping}`}
+                    <span className="font-medium">Shipping:</span> {lowestPrice.shipping === 0 ? 'Free' : `₹${lowestPrice.shipping.toLocaleString('en-IN')}`}
                   </p>
                   <p className="text-sm">
                     <span className="font-medium">Delivery:</span> {lowestPrice.deliveryDays}
@@ -163,10 +167,10 @@ export default function ProductDetailPage() {
                       </TableCell>
                       <TableCell>
                         <div>
-                          <span className="font-bold">${price.price}</span>
+                          <span className="font-bold">₹{price.price.toLocaleString('en-IN')}</span>
                           {price.originalPrice && (
                             <span className="text-sm text-muted-foreground line-through ml-2">
-                              ${price.originalPrice}
+                              ₹{price.originalPrice.toLocaleString('en-IN')}
                             </span>
                           )}
                         </div>
@@ -175,11 +179,11 @@ export default function ProductDetailPage() {
                         {price.shipping === 0 ? (
                           <Badge variant="secondary">Free</Badge>
                         ) : (
-                          `$${price.shipping}`
+                          `₹${price.shipping.toLocaleString('en-IN')}`
                         )}
                       </TableCell>
                       <TableCell className="font-bold text-primary">
-                        ${total.toFixed(2)}
+                        ₹{total.toLocaleString('en-IN')}
                       </TableCell>
                       <TableCell>{price.deliveryDays}</TableCell>
                       <TableCell>⭐ {price.sellerRating}</TableCell>
