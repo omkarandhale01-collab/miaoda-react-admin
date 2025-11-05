@@ -1,11 +1,12 @@
 import { useState, useEffect } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
-import { ArrowLeft, ExternalLink, TrendingUp, Star } from 'lucide-react';
+import { ArrowLeft, ExternalLink, TrendingUp, Star, Copy, Info } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Separator } from '@/components/ui/separator';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
+import { useToast } from '@/hooks/use-toast';
 import { getProductById, getLowestPrice } from '@/services/productService';
 import { categories } from '@/services/mockData';
 import type { Product } from '@/types';
@@ -13,7 +14,54 @@ import type { Product } from '@/types';
 export default function ProductDetailPage() {
   const { id } = useParams<{ id: string }>();
   const navigate = useNavigate();
+  const { toast } = useToast();
   const [product, setProduct] = useState<Product | null>(null);
+
+  const handleOpenLink = (url: string, platform: string) => {
+    try {
+      // Open the link in a new tab
+      const newWindow = window.open(url, '_blank', 'noopener,noreferrer');
+      
+      // Check if the window was blocked
+      if (!newWindow || newWindow.closed || typeof newWindow.closed === 'undefined') {
+        // Popup was blocked
+        toast({
+          title: "Pop-up Blocked",
+          description: "Please allow pop-ups for this site to view products on " + platform,
+          variant: "destructive",
+        });
+      } else {
+        // Show success message
+        toast({
+          title: "Opening " + platform,
+          description: "The product page is opening in a new tab",
+        });
+      }
+    } catch (error) {
+      // Fallback: try to navigate directly
+      toast({
+        title: "Opening Link",
+        description: "Redirecting to " + platform + "...",
+      });
+      window.location.href = url;
+    }
+  };
+
+  const handleCopyLink = async (url: string, platform: string) => {
+    try {
+      await navigator.clipboard.writeText(url);
+      toast({
+        title: "Link Copied!",
+        description: `${platform} product link copied to clipboard. You can paste it in your browser.`,
+      });
+    } catch (error) {
+      toast({
+        title: "Copy Failed",
+        description: "Unable to copy link. Please try opening the link directly.",
+        variant: "destructive",
+      });
+    }
+  };
 
   useEffect(() => {
     if (id) {
@@ -122,15 +170,37 @@ export default function ProductDetailPage() {
                     <span className="font-medium">Seller Rating:</span> ⭐ {lowestPrice.sellerRating}
                   </p>
                 </div>
-                <Button 
-                  className="w-full gradient-bg"
-                  onClick={() => window.open(lowestPrice.url, '_blank', 'noopener,noreferrer')}
-                >
-                  View on {lowestPrice.platform}
-                  <ExternalLink className="w-4 h-4 ml-2" />
-                </Button>
+                <div className="flex gap-2">
+                  <Button 
+                    className="flex-1 gradient-bg"
+                    onClick={() => handleOpenLink(lowestPrice.url, lowestPrice.platform)}
+                  >
+                    View on {lowestPrice.platform}
+                    <ExternalLink className="w-4 h-4 ml-2" />
+                  </Button>
+                  <Button 
+                    variant="outline"
+                    size="icon"
+                    onClick={() => handleCopyLink(lowestPrice.url, lowestPrice.platform)}
+                    title="Copy link"
+                  >
+                    <Copy className="w-4 h-4" />
+                  </Button>
+                </div>
               </CardContent>
             </Card>
+          </div>
+        </div>
+
+        <div className="mb-4 p-4 bg-blue-50 dark:bg-blue-950/20 border border-blue-200 dark:border-blue-800 rounded-lg flex items-start gap-3">
+          <Info className="w-5 h-5 text-blue-600 dark:text-blue-400 mt-0.5 flex-shrink-0" />
+          <div className="text-sm text-blue-900 dark:text-blue-100">
+            <p className="font-medium mb-1">How to view products:</p>
+            <ul className="list-disc list-inside space-y-1 text-blue-800 dark:text-blue-200">
+              <li>Click <strong>"View"</strong> to open the product page in a new tab</li>
+              <li>If the link doesn't open, click the <Copy className="w-3 h-3 inline" /> <strong>copy icon</strong> to copy the link and paste it in your browser</li>
+              <li>Some platforms may require you to allow pop-ups for this site</li>
+            </ul>
           </div>
         </div>
 
@@ -199,14 +269,24 @@ export default function ProductDetailPage() {
                         )}
                       </TableCell>
                       <TableCell>
-                        <Button 
-                          size="sm" 
-                          variant="outline"
-                          onClick={() => window.open(price.url, '_blank', 'noopener,noreferrer')}
-                        >
-                          View
-                          <ExternalLink className="w-3 h-3 ml-1" />
-                        </Button>
+                        <div className="flex gap-1">
+                          <Button 
+                            size="sm" 
+                            variant="outline"
+                            onClick={() => handleOpenLink(price.url, price.platform)}
+                          >
+                            View
+                            <ExternalLink className="w-3 h-3 ml-1" />
+                          </Button>
+                          <Button 
+                            size="sm"
+                            variant="ghost"
+                            onClick={() => handleCopyLink(price.url, price.platform)}
+                            title="Copy link"
+                          >
+                            <Copy className="w-3 h-3" />
+                          </Button>
+                        </div>
                       </TableCell>
                     </TableRow>
                   );
