@@ -122,19 +122,17 @@ export default function ProductDetailPage() {
                     <span className="font-medium">Seller Rating:</span> ⭐ {lowestPrice.sellerRating}
                   </p>
                 </div>
-                <Button
-                  className="w-full gradient-bg"
-                  onClick={() => {
-                    const link = document.createElement('a');
-                    link.href = lowestPrice.url;
-                    link.target = '_blank';
-                    link.rel = 'noopener noreferrer';
-                    link.click();
-                  }}
+                <a
+                  href={lowestPrice.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="w-full"
                 >
-                  View on {lowestPrice.platform}
-                  <ExternalLink className="w-4 h-4 ml-2" />
-                </Button>
+                  <Button className="w-full gradient-bg">
+                    View on {lowestPrice.platform}
+                    <ExternalLink className="w-4 h-4 ml-2" />
+                  </Button>
+                </a>
               </CardContent>
             </Card>
           </div>
@@ -205,20 +203,16 @@ export default function ProductDetailPage() {
                         )}
                       </TableCell>
                       <TableCell>
-                        <Button
-                          size="sm"
-                          variant="outline"
-                          onClick={() => {
-                            const link = document.createElement('a');
-                            link.href = price.url;
-                            link.target = '_blank';
-                            link.rel = 'noopener noreferrer';
-                            link.click();
-                          }}
+                        <a
+                          href={price.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
                         >
-                          View
-                          <ExternalLink className="w-3 h-3 ml-1" />
-                        </Button>
+                          <Button size="sm" variant="outline">
+                            View
+                            <ExternalLink className="w-3 h-3 ml-1" />
+                          </Button>
+                        </a>
                       </TableCell>
                     </TableRow>
                   );
