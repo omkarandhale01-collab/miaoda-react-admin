@@ -2,6 +2,7 @@ import HomePage from './pages/HomePage';
 import SearchPage from './pages/SearchPage';
 import ProductDetailPage from './pages/ProductDetailPage';
 import ChatPage from './pages/ChatPage';
+import AdminPage from './pages/AdminPage';
 import type { ReactNode } from 'react';
 
 interface RouteConfig {
@@ -31,6 +32,11 @@ const routes: RouteConfig[] = [
     name: 'AI Chat',
     path: '/chat',
     element: <ChatPage />,
+  },
+  {
+    name: 'Admin',
+    path: '/admin',
+    element: <AdminPage />,
   },
 ];
 

@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { Search, Mic, Sparkles, TrendingUp, Tag, Zap } from 'lucide-react';
+import { Search, Mic, Sparkles, TrendingUp, Tag, Zap, Shield } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Card, CardContent } from '@/components/ui/card';
@@ -231,6 +231,18 @@ export default function HomePage() {
             className="h-16 w-16 rounded-full gradient-bg shadow-glow hover:scale-110 transition-smooth"
           >
             <Sparkles className="w-6 h-6" />
+          </Button>
+        </div>
+
+        {/* Floating Admin Button */}
+        <div className="fixed bottom-6 left-6 z-50">
+          <Button
+            size="lg"
+            onClick={() => navigate('/admin')}
+            className="h-16 w-16 rounded-full bg-gradient-to-br from-purple-600 to-indigo-600 shadow-glow hover:scale-110 transition-smooth"
+            title="Admin Dashboard"
+          >
+            <Shield className="w-6 h-6" />
           </Button>
         </div>
       </div>
