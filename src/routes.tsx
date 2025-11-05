@@ -3,12 +3,12 @@ import SearchPage from './pages/SearchPage';
 import ProductDetailPage from './pages/ProductDetailPage';
 import ChatPage from './pages/ChatPage';
 import AdminPage from './pages/AdminPage';
-import type { ReactNode } from 'react';
+import type { ComponentType } from 'react';
 
 interface RouteConfig {
   name: string;
   path: string;
-  element: ReactNode;
+  component: ComponentType;
   visible?: boolean;
 }
 
@@ -16,27 +16,27 @@ const routes: RouteConfig[] = [
   {
     name: 'Home',
     path: '/',
-    element: <HomePage />,
+    component: HomePage,
   },
   {
     name: 'Search',
     path: '/search',
-    element: <SearchPage />,
+    component: SearchPage,
   },
   {
     name: 'Product Detail',
     path: '/product/:id',
-    element: <ProductDetailPage />,
+    component: ProductDetailPage,
   },
   {
     name: 'AI Chat',
     path: '/chat',
-    element: <ChatPage />,
+    component: ChatPage,
   },
   {
     name: 'Admin',
     path: '/admin',
-    element: <AdminPage />,
+    component: AdminPage,
   },
 ];
 
