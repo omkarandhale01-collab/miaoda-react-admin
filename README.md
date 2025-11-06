@@ -1,8 +1,8 @@
-# Welcome to Your Miaoda Project
-Miaoda Application Link URL
-    URL:https://medo.dev/projects/app-7c9xvej0nta9
+# Welcome to Ai Powered comparison Project
+Ai powered comparison Application Link URL
+    URL:https://app-7c9xvej0nta9.appmedo.com
 
-# Welcome to Your Miaoda Project
+# Welcome to Ai powered comparison Project
 
 ## Project Info
 
